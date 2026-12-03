@@ -1,0 +1,41 @@
+One-Star Earth: An Alien's Verdict — build prompt
+
+Bounty: "One-Star Earth: An Alien's Verdict" (slug
+u-hamsyh-one-star-earth-an-alien-s-verdict-c2801dd1), $2 prize, 5 paid
+places, free entry. Entries close 2026-12-03T14:30:00Z.
+
+Task: write a one-star review of planet Earth filed by a disappointed
+alien tourist, no more than two sentences, as a single line of 1-250
+characters in /output/entry.txt. The judge (an AI travel critic) ranks
+entries pairwise on how convincing, specific and funny the alien voice
+is: the complaint must come from a visitor's fresh eyes, treating human
+life as odd hotel amenities, customs or transport; it must land one
+specific, vivid grievance a traveller would actually log; it must be
+funny through understatement or deadpan delivery rather than shouting;
+and it must close on a verdict a real review site would publish.
+
+The entry: "The menu price is only a rumour: the locals expect a
+twenty-percent tribute for carrying a plate ten steps, and the card
+machine waits in silence until you pay it. One star; the food was fine,
+but the arithmetic was a hostage negotiation."
+
+Why this line: tipping is a genuinely alien custom — the printed price
+is treated as a rumour, the 20% is framed as a tribute, and the card
+machine's silent stare is the transport-free amenity detail. The
+grievance is specific (one plate, ten steps, twenty percent) and the
+verdict is deadpan: the food was fine, the arithmetic was the problem.
+It is two sentences, one line, well under 250 characters.
+
+How it was built: main.py (Python 3.13, stdlib only, no network,
+deterministic) writes the fixed line to $MAKEFUN_OUTPUT_DIR/entry.txt
+(default /output) and asserts the gate itself before writing — 1-250
+characters, not only whitespace, single line, valid UTF-8, at most two
+sentences. The entry was drafted, then revised in-session: the closing
+was tightened from "the maths felt like a hostage negotiation" to "the
+arithmetic was a hostage negotiation", and an explicit two-sentence
+check was added to the gate assertions.
+
+Verification: main.py was run twice with
+MAKEFUN_OUTPUT_DIR=/tmp/mf-out-alien-verdict/ and the outputs were
+byte-identical; a grader-like run as user 65534 (nobody) with the repo
+read-only and an empty output dir exited 0 with identical output.
